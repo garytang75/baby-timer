@@ -19,10 +19,10 @@ export class AppComponent implements OnInit {
   contractionCounter = signal<TimerDto[]>([]);
   sortedContractionCounter = computed(() =>
     [...this.contractionCounter()].sort(
-      (a, b) => new Date(b.StartTime).getTime() - new Date(a.StartTime).getTime()
+      (a, b) =>
+        new Date(b.StartTime).getTime() - new Date(a.StartTime).getTime()
     )
   );
-
 
   ngOnInit(): void {
     if (localStorage.getItem('counterList') !== null) {
@@ -61,9 +61,11 @@ export class AppComponent implements OnInit {
 
   clearCache() {
     if (localStorage.getItem('counterList') !== null) {
-      localStorage.removeItem('counterList');
-      this.counterTime = [];
-      this.contractionCounter.set(this.counterTime);
+      if (window.confirm('Are you sure you want to delete the existing log?')) {
+        localStorage.removeItem('counterList');
+        this.counterTime = [];
+        this.contractionCounter.set(this.counterTime);
+      }
     }
   }
 
