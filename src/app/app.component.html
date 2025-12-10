@@ -1,23 +1,38 @@
 <div
-  style="display: flex; flex-direction: row; gap: 10px; box-sizing: border-box; margin-bottom: 1rem;"
+  style="
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-sizing: border-box;
+    margin-bottom: 1rem;
+    height: 150px;
+  "
 >
-  <button class="google-btn" (click)="this.babyCounting()">
+  <button
+    class="google-btn google-btn--height"
+    [ngClass]="
+      this.currentDuration == null ? 'google-btn--start' : 'google-btn--stop'
+    "
+    (click)="this.babyCounting()"
+  >
     {{ this.currentDuration == null ? "Start" : "Stop" }}
   </button>
-  <button class="google-btn" (click)="this.clearCache()">Clear Cache</button>
+  <button class="google-btn" [disabled]="!isCache()" (click)="this.clearCache()">Clear Cache</button>
 </div>
+<hr />
+<div class="timer-container">
+  @if(this.currentDuration){
+  {{ this.currentDuration.StartTime | date : "medium" }}
+  } @for (item of this.counterTime; track item){
+  <p>
+    <span>Start Time: {{ item.StartTime | date : "medium" }}</span>
+    &nbsp;
+    <span>End Time: {{ item.EndTime | date : "medium" }}</span>
+    &nbsp;
+    <span>Duration: {{ item.duration }}</span>
+    &nbsp;
+    <button (click)="this.removeTime(item)">Remove</button>
+  </p>
 
-@if(this.currentDuration){
-{{ this.currentDuration.StartTime | date : "medium" }}
-} @for (item of this.counterTime; track item){
-<p>
-  <span>Start Time: {{ item.StartTime | date : "medium" }}</span>
-  &nbsp;
-  <span>End Time: {{ item.EndTime | date : "medium" }}</span>
-  &nbsp;
-  <span>Duration: {{ item.duration }}</span>
-  &nbsp;
-  <button (click)="this.removeTime(item)">Remove</button>
-</p>
-
-}
+  }
+</div>

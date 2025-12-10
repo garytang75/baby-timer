@@ -35,10 +35,25 @@
   z-index: 0;
 }
 
-.google-btn:hover {
+.google-btn--height {
+  height: 100px;
+}
+.google-btn--start {
+  background-color: #4285f4;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+}
+.google-btn--stop {
+  background-color: crimson;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+}
+/* .google-btn:hover {
   background: #f6f9fe;
   color: #174ea6;
-}
+} */
 
 .google-btn:active {
   box-shadow: 0 4px 4px 0 rgb(60 64 67 / 30%),
@@ -72,6 +87,12 @@
 }
 
 .google-btn:disabled {
+  background-color: gray;
   box-shadow: rgba(60, 64, 67, 0.3) 0 1px 3px 0,
     rgba(60, 64, 67, 0.15) 0 4px 8px 3px;
+}
+
+.timer-container {
+  height: calc(100vh - 200px);
+  overflow: auto;
 }

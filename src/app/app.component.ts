@@ -1,12 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { TimerDto } from './dto/timerdto';
-import { DatePipe } from '@angular/common';
+import { CommonModule, DatePipe, NgClass } from '@angular/common';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, DatePipe],
+  imports: [RouterOutlet, DatePipe, NgClass, CommonModule],
   providers: [DatePipe],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
@@ -60,5 +60,9 @@ export class AppComponent implements OnInit {
       this.counterTime.splice(index, 1);
       localStorage.setItem('counterList', JSON.stringify(this.counterTime));
     }
+  }
+
+  isCache() {
+    return localStorage.getItem('counterList') !== null;
   }
 }
