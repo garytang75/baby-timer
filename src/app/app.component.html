@@ -1,11 +1,23 @@
-<button (click)="this.babyCounting()">Start</button>
-@for (item of this.counterTime; track item){
+<div
+  style="display: flex; flex-direction: row; gap: 10px; box-sizing: border-box; margin-bottom: 1rem;"
+>
+  <button class="google-btn" (click)="this.babyCounting()">
+    {{ this.currentDuration == null ? "Start" : "Stop" }}
+  </button>
+  <button class="google-btn" (click)="this.clearCache()">Clear Cache</button>
+</div>
+
+@if(this.currentDuration){
+{{ this.currentDuration.StartTime | date : "medium" }}
+} @for (item of this.counterTime; track item){
 <p>
   <span>Start Time: {{ item.StartTime | date : "medium" }}</span>
   &nbsp;
   <span>End Time: {{ item.EndTime | date : "medium" }}</span>
   &nbsp;
   <span>Duration: {{ item.duration }}</span>
+  &nbsp;
+  <button (click)="this.removeTime(item)">Remove</button>
 </p>
 
 }

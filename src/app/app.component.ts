@@ -1,40 +1,64 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { TimerDto } from './dto/timerdto';
 import { DatePipe } from '@angular/common';
-
 
 @Component({
   selector: 'app-root',
   standalone: true,
   imports: [RouterOutlet, DatePipe],
-  providers:[DatePipe],
+  providers: [DatePipe],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  styleUrl: './app.component.css',
 })
-export class AppComponent {
+export class AppComponent implements OnInit {
   title = 'baby-timer';
-  currentDuration:TimerDto|null = null;
-  counterTime:TimerDto[] = [];
+  currentDuration: TimerDto | null = null;
+  counterTime: TimerDto[] = [];
 
-  babyCounting(){
-    if(this.currentDuration == null){
+  ngOnInit(): void {
+    if (localStorage.getItem('counterList') !== null) {
+      const counterList: TimerDto[] = JSON.parse(
+        localStorage.getItem('counterList')!
+      );
+      this.counterTime = counterList;
+    }
+  }
+  babyCounting() {
+    if (this.currentDuration == null) {
       this.currentDuration = {
         StartTime: new Date(),
         EndTime: null,
-        duration:'',
-      }
-    }
-    else if(this.currentDuration!=null && this.currentDuration.EndTime==null){
+        duration: '',
+      };
+    } else if (
+      this.currentDuration != null &&
+      this.currentDuration.EndTime == null
+    ) {
       this.currentDuration.EndTime = new Date();
       const startTime = this.currentDuration.StartTime.getTime();
       const endTime = this.currentDuration.EndTime.getTime();
       const differenceMs = endTime - startTime;
-      const differenceSeconds = Math.floor(differenceMs /1000);
+      const differenceSeconds = Math.floor(differenceMs / 1000);
       this.currentDuration.duration = differenceSeconds.toString();
       this.counterTime.push(this.currentDuration);
+      localStorage.setItem('counterList', JSON.stringify(this.counterTime));
       this.currentDuration = null;
     }
   }
 
+  clearCache() {
+    if (localStorage.getItem('counterList') !== null) {
+      localStorage.removeItem('counterList');
+      this.counterTime = [];
+    }
+  }
+
+  removeTime(time: TimerDto) {
+    const index: number = this.counterTime.indexOf(time);
+    if (index > -1) {
+      this.counterTime.splice(index, 1);
+      localStorage.setItem('counterList', JSON.stringify(this.counterTime));
+    }
+  }
 }
