@@ -1,44 +1,39 @@
-<div
-  style="
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    box-sizing: border-box;
-    margin-bottom: 1rem;
-    height: 150px;
-  "
->
-  <button
-    class="google-btn google-btn--height"
-    [ngClass]="
-      this.currentDuration == null ? 'google-btn--start' : 'google-btn--stop'
-    "
-    (click)="this.babyCounting()"
-  >
-    {{ this.currentDuration == null ? "Start" : "Stop" }}
-  </button>
-  <button
-    class="google-btn"
-    [disabled]="!isCache()"
-    (click)="this.clearCache()"
-  >
-    Clear Cache
-  </button>
-</div>
-<hr />
-<div class="timer-container">
-  @if(this.currentDuration){
-  <span>Started: {{ this.currentDuration.StartTime | date : "medium" }} Elapsed Seconds: {{this.elapsedSeconds }}</span>
-  } @for (item of this.counterTime; track item){
-  <p>
-    <span>Start Time: {{ item.StartTime | date : "medium" }}</span>
-    &nbsp;
-    <span>End Time: {{ item.EndTime | date : "medium" }}</span>
-    &nbsp;
-    <span>Duration: {{ item.duration }}</span>
-    &nbsp;
-    <button (click)="this.removeTime(item)">Remove</button>
-  </p>
+<div class="main-container" >
+  <div class="btn-info-container">
+    <button
+      class="google-btn google-btn--height"
+      [ngClass]="
+        this.currentDuration == null ? 'google-btn--start' : 'google-btn--stop'
+      "
+      (click)="this.babyCounting()"
+    >
+      @if(this.currentDuration){
+      <span style="font-size: 12px"
+        >Started: {{ this.currentDuration.StartTime | date : "medium" }} Elapsed
+        Seconds: {{ this.elapsedSeconds }}</span
+      >
+      } @else { Start }
+    </button>
+    <button
+      class="google-btn"
+      [disabled]="!isCache()"
+      (click)="this.clearCache()"
+    >
+      Clear Cache
+    </button>
+  </div>
 
-  }
+  <div class="timer-container">
+    @for (item of this.sortedContractionCounter(); track item){
+    <div class="label-container">
+      <div>
+        <p>Start: {{ item.StartTime | date : "M/d/yy, h:mm:ss a" }}</p>
+        <p>End: {{ item.EndTime | date : "M/d/yy, h:mm:ss a" }}</p>
+        <p>Duration: {{ item.duration }} seconds</p>
+      </div>
+      <button class="remove-btn" (click)="this.removeTime(item)">Remove</button>
+    </div>
+
+    }
+  </div>
 </div>

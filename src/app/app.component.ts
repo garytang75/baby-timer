@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, computed, OnInit, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { TimerDto } from './dto/timerdto';
 import { CommonModule, DatePipe, NgClass } from '@angular/common';
@@ -16,6 +16,13 @@ export class AppComponent implements OnInit {
   title = 'baby-timer';
   currentDuration: TimerDto | null = null;
   counterTime: TimerDto[] = [];
+  contractionCounter = signal<TimerDto[]>([]);
+  sortedContractionCounter = computed(() =>
+    [...this.contractionCounter()].sort(
+      (a, b) => new Date(b.StartTime).getTime() - new Date(a.StartTime).getTime()
+    )
+  );
+
 
   ngOnInit(): void {
     if (localStorage.getItem('counterList') !== null) {
@@ -23,6 +30,7 @@ export class AppComponent implements OnInit {
         localStorage.getItem('counterList')!
       );
       this.counterTime = counterList;
+      this.contractionCounter.set(this.counterTime);
     }
   }
   babyCounting() {
@@ -45,6 +53,7 @@ export class AppComponent implements OnInit {
       const differenceSeconds = Math.floor(differenceMs / 1000);
       this.currentDuration.duration = differenceSeconds.toString();
       this.counterTime.push(this.currentDuration);
+      this.contractionCounter.set([...this.counterTime]);
       localStorage.setItem('counterList', JSON.stringify(this.counterTime));
       this.currentDuration = null;
     }
@@ -54,6 +63,7 @@ export class AppComponent implements OnInit {
     if (localStorage.getItem('counterList') !== null) {
       localStorage.removeItem('counterList');
       this.counterTime = [];
+      this.contractionCounter.set(this.counterTime);
     }
   }
 
@@ -62,6 +72,7 @@ export class AppComponent implements OnInit {
     if (index > -1) {
       this.counterTime.splice(index, 1);
       localStorage.setItem('counterList', JSON.stringify(this.counterTime));
+      this.contractionCounter.set(this.counterTime);
     }
   }
 
@@ -92,6 +103,7 @@ export class AppComponent implements OnInit {
   stop(): void {
     if (this.isTimeRunning) {
       this.isTimeRunning = false;
+      this.elapsedSeconds = 0;
       if (this.subscription) {
         this.subscription.unsubscribe();
       }
