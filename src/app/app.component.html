@@ -17,12 +17,18 @@
   >
     {{ this.currentDuration == null ? "Start" : "Stop" }}
   </button>
-  <button class="google-btn" [disabled]="!isCache()" (click)="this.clearCache()">Clear Cache</button>
+  <button
+    class="google-btn"
+    [disabled]="!isCache()"
+    (click)="this.clearCache()"
+  >
+    Clear Cache
+  </button>
 </div>
 <hr />
 <div class="timer-container">
   @if(this.currentDuration){
-  {{ this.currentDuration.StartTime | date : "medium" }}
+  <span>Started: {{ this.currentDuration.StartTime | date : "medium" }} Elapsed Seconds: {{this.elapsedSeconds }}</span>
   } @for (item of this.counterTime; track item){
   <p>
     <span>Start Time: {{ item.StartTime | date : "medium" }}</span>
